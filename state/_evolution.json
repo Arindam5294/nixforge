@@ -1,5 +1,5 @@
 {
-  "next": 9,
+  "next": 10,
   "items": {
     "E1": {
       "worth_it": true,
@@ -102,6 +102,18 @@
       "status": "pitched",
       "source": "weekly self-review",
       "at": "2026-11-22T11:53:07+00:00"
+    },
+    "E9": {
+      "worth_it": true,
+      "title": "Fallback fetch block",
+      "why": "Ensures workflows keep working when a target page moves or returns errors",
+      "what": "Adds fetch_fallback(url, alternatives=[], timeout=10) that tries the main URL then listed alternatives until content is retrieved",
+      "risk": "Slightly increased latency on failures",
+      "block_name": "fetch_fallback",
+      "block_doc": "fetch_fallback(url, alternatives=[], timeout=10) -> str: fetches page text, falling back to alternative URLs on error",
+      "status": "pitched",
+      "source": "weekly self-review",
+      "at": "2026-11-29T12:27:27+00:00"
     }
   }
 }
