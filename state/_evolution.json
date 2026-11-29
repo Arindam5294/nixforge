@@ -111,7 +111,7 @@
       "risk": "Slightly increased latency on failures",
       "block_name": "fetch_fallback",
       "block_doc": "fetch_fallback(url, alternatives=[], timeout=10) -> str: fetches page text, falling back to alternative URLs on error",
-      "status": "pitched",
+      "status": "approved",
       "source": "weekly self-review",
       "at": "2026-11-29T12:27:27+00:00"
     }
