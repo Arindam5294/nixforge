@@ -61,3 +61,8 @@
 - 🧬 evolved: Flexible Selector Block (new block `select_any`)
 - why: Handles pages where expected elements may be missing, reducing heal failures
 - approved by Swanix 🐸
+
+## v0.8 · 2026-11-29 · E9
+- 🧬 evolved: Fallback fetch block (new block `fetch_fallback`)
+- why: Ensures workflows keep working when a target page moves or returns errors
+- approved by Swanix 🐸
