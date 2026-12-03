@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<meta charset="UTF-8">
+<title>Energetic Sports</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0a0a0a;
+  --primary:#00bfff;   /* vibrant blue */
+  --accent:#ff7f00;    /* orange */
+  --green:#7cfc00;     /* bright green */
+  --txt:#f0f0f0;
+  --radius:8px;
+  --gap:1.5rem;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:'Roboto',sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  line-height:1.5;
+}
+h1,h2{font-family:'Orbitron',sans-serif;font-weight:700;}
+header{
+  position:fixed;top:0;left:0;width:100%;background:rgba(10,10,10,.9);
+  z-index:10;display:flex;justify-content:center;
+}
+nav{display:flex;gap:var(--gap);padding:.8rem;}
+nav a{
+  color:var(--primary);text-decoration:none;padding:.4rem .8rem;
+  border-radius:var(--radius);transition:transform .2s,background .2s;
+}
+nav a:hover,nav a:focus{background:var(--accent);transform:scale(1.05);}
+section{padding:4rem 1rem;min-height:100vh;}
+section:not(.visible){opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s;}
+section.visible{opacity:1;transform:none;}
+.container{max-width:960px;margin:auto;}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.hero h1{font-size:2.5rem;color:var(--primary);margin-bottom:.5rem;}
+.hero p{font-size:1.2rem;margin-bottom:1.5rem;}
+.canvas-wrap{width:100%;height:70vh;margin:2rem 0;overflow:hidden;border-radius:12px;}
+canvas{width:100%;height:100%;display:block;}
+.stats{
+  overflow:hidden;position:relative;height:2.5rem;margin-top:1rem;
+}
+.stats ul{
+  display:flex;animation:slide 12s linear infinite;
+}
+.stats li{min-width:100%;text-align:center;}
+@keyframes slide{
+  0%{transform:translateX(0);}
+  33%{transform:translateX(-100%);}
+  66%{transform:translateX(-200%);}
+  100%{transform:translateX(-300%);}
+}
+form{
+  display:grid;gap:.8rem;max-width:400px;margin:auto;
+}
+input,textarea{
+  padding:.8rem;border:none;border-radius:var(--radius);
+  font:inherit;background:#222;color:#fff;
+}
+button{
+  background:var(--accent);color:#000;padding:.8rem;
+  border:none;border-radius:var(--radius);
+  font-weight:600;cursor:pointer;transition:transform .2s;
+}
+button:hover{transform:scale(1.05);}
+footer{padding:2rem 1rem;background:#111;text-align:center;font-size:.9rem;}
+@media(min-width:600px){
+  .hero h1{font-size:3.5rem;}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#football">Football</a>
+    <a href="#basketball">Basketball</a>
+    <a href="#cricket">Cricket</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="visible">
+  <div class="container hero">
+    <h1>Energetic Sports</h1>
+    <p>Feel the rush. Live the game.</p>
+    <div class="canvas-wrap"><canvas id="stage"></canvas></div>
+  </div>
+</section>
+
+<section id="football">
+  <div class="container">
+    <h2>Football</h2>
+    <p>Kick‑off with the perfect spin.</p>
+    <div class="canvas-wrap"><canvas id="footballCanvas"></canvas></div>
+    <div class="stats">
+      <ul>
+        <li>⚽ 32 Teams</li>
+        <li>🏆 World Cup 2026</li>
+        <li>🥅 2.5 B Fans</li>
+        <li>⚽ 32 Teams</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="basketball">
+  <div class="container">
+    <h2>Basketball</h2>
+    <p>Dribble. Shoot. Score.</p>
+    <div class="canvas-wrap"><canvas id="basketCanvas"></canvas></div>
+    <div class="stats">
+      <ul>
+        <li>🏀 30 Teams</li>
+        <li>⛹️‍♂️ 3‑Point Era</li>
+        <li>📈 $5 B Revenue</li>
+        <li>🏀 30 Teams</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="cricket">
+  <div class="container">
+    <h2>Cricket</h2>
+    <p>Bat. Bowl. Celebrate.</p>
+    <div class="canvas-wrap"><canvas id="cricketCanvas"></canvas></div>
+    <div class="stats">
+      <ul>
+        <li>🏏 12 Nations</li>
+        <li>🕒 5‑Day Test</li>
+        <li>💰 $1.5 B Market</li>
+        <li>🏏 12 Nations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2>Get in Touch</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Email" required>
+      <textarea rows="4" placeholder="Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © 2026 Energetic Sports • All rights reserved
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+// ---------- COMMON 3D SETUP ----------
+function initStage(canvas, opts){
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias:true,
+    alpha:true,
+    preserveDrawingBuffer:true
+  });
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer)
+    .fromScene(new RoomEnvironment(),0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(40,1,0.1,100);
+  camera.position.set(0,1.2,5);
+
+  const controls = new OrbitControls(camera,canvas);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.8;
+  controls.target.set(0,0.8,0);
+
+  // lights
+  scene.add(new THREE.HemisphereLight(0xffffff,0x222233,1.2));
+  const key = new THREE.DirectionalLight(0xffffff,2.5);
+  key.position.set(3,5,4);
+  key.castShadow = true;
+  scene.add(key);
+
+  // floor / podium
+  const floorGeo = new THREE.PlaneGeometry(10,10);
+  const floorMat = new THREE.MeshStandardMaterial({color:0x111111,roughness:0.9});
+  const floor = new THREE.Mesh(floorGeo,floorMat);
+  floor.rotation.x = -Math.PI/2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  // ---------- SUBJECT ----------
+  if (opts.model) {
+    // load GLB model
+    const loader = new GLTFLoader();
+    loader.load(opts.model, gltf=>{
+      const m = gltf.scene;
+      const box = new THREE.Box3().setFromObject(m);
+      const size = box.getSize(new THREE.Vector3()).length();
+      const center = box.getCenter(new THREE.Vector3());
+      m.position.sub(center); // center
+      const scale = 2.2/size;
+      m.scale.setScalar(scale);
+      m.position.y += 0.9;
+      m.traverse(o=>{ if(o.isMesh){ o.castShadow = true; if(opts.color){ o.material = o.material.clone(); o.material.color.set(opts.color); } }});
+      scene.add(m);
+    });
+  } else {
+    // fallback primitive (ball + simple stadium)
+    const ballGeo = new THREE.SphereGeometry(0.4,32,32);
+    const ballMat = new THREE.MeshStandardMaterial({color:opts.color||0xffffff,metalness:0.2,roughness:0.5});
+    const ball = new THREE.Mesh(ballGeo,ballMat);
+    ball.castShadow = true;
+    ball.position.y = 0.8;
+    scene.add(ball);
+
+    const standGeo = new THREE.RingGeometry(1.2,1.8,32,1);
+    const standMat = new THREE.MeshStandardMaterial({color:0x333333,side:THREE.DoubleSide,metalness:0.1,roughness:0.8});
+    const stand = new THREE.Mesh(standGeo,standMat);
+    stand.rotation.x = -Math.PI/2;
+    stand.position.y = 0.2;
+    scene.add(stand);
+  }
+
+  // resize handling
+  function resize(){
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w,h,false);
+    camera.aspect = w/h;
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize',resize);
+  resize();
+
+  renderer.setAnimationLoop(()=>{ controls.update(); renderer.render(scene,camera); });
+}
+
+// ---------- INIT CANVASES ----------
+initStage(document.getElementById('stage'),{
+  color:0xff7f00 // orange ball for hero
+});
+initStage(document.getElementById('footballCanvas'),{
+  color:0x0066ff // blue football sphere
+});
+initStage(document.getElementById('basketCanvas'),{
+  model:'https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models/MaterialsVariantsShoe/glTF-Binary/MaterialsVariantsShoe.glb',
+  color:0x00ff99 // recolour sneaker to bright green
+});
+initStage(document.getElementById('cricketCanvas'),{
+  color:0xffff00 // yellow cricket ball
+});
+
+// ---------- REVEAL ON SCROLL ----------
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.2});
+document.querySelectorAll('section').forEach(s=>observer.observe(s));
+
+// ---------- SOUND ON NAV ----------
+let audioCtx;
+function beep(){
+  if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type='sine'; osc.frequency.value=440;
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  gain.gain.setValueAtTime(0,audioCtx.currentTime);
+  gain.gain.linearRampToValueAtTime(0.2,audioCtx.currentTime+0.01);
+  gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.2);
+  osc.start();
+  osc.stop(audioCtx.currentTime+0.2);
+}
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',beep));
+
+// ---------- CONTACT FORM ----------
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  alert('Thanks! We’ll get back to you soon.');
+  e.target.reset();
+});
+</script>
+<script>/* nixforge safety net: content never stays hidden, 3D failure degrades gracefully */
+(function(){function showAll(){document.querySelectorAll('section,[data-reveal],.reveal,.fade,.hidden-init').forEach(function(e){e.classList.add('show','visible','in','active','revealed');e.style.opacity='1';e.style.transform='none';});}
+window.addEventListener('error',function(e){console.error('nixforge-caught',e.message);showAll();document.documentElement.classList.add('no3d');});
+window.addEventListener('unhandledrejection',function(){showAll();});
+setTimeout(showAll,2500);
+try{var c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))document.documentElement.classList.add('no3d');}catch(_){document.documentElement.classList.add('no3d');}})();</script>
+<style>html.no3d canvas{background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.25),transparent 60%),linear-gradient(135deg,#2b2b40,#6a5acd 50%,#ff7a59);border-radius:16px}</style>
+</body>
+</html>

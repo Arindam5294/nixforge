@@ -194,5 +194,12 @@
       "ok": false,
       "note": "test failed: main.get('price') is not None"
     }
+  ],
+  "sports-3d-site": [
+    {
+      "at": "2026-12-03T13:33:56+00:00",
+      "ok": true,
+      "note": "ok"
+    }
   ]
 }

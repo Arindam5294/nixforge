@@ -1,0 +1,28 @@
+# ⚒ NIXFORGE workflow — forged by Swanix 🐸
+id: sports_3d_site
+title: 3D Sports website
+tz: Asia/Kolkata
+status: active
+steps:
+- id: main
+  use: code
+  with:
+    source: |
+      def run(h):
+          brief = (
+              "Create an interactive 3D website about sports. "
+              "Brand: Energetic sporty branding for fans aged 15‑35. "
+              "Audience: Sports enthusiasts who enjoy immersive experiences. "
+              "Sections: Home with hero 3D animation, Football, Basketball, Cricket pages each showing rotating 3D models of balls and stadiums, animated player avatars, stats carousel, and a Contact form. "
+              "3D subject: Real‑time rotating sports equipment and mini‑stadium environments, smooth camera controls, responsive design. "
+              "Mood: Energetic, lively, competitive. "
+              "Colours: Vibrant blue, bright green, orange accents, dark background for contrast. "
+              "Features: Navigation menu, smooth scroll, mobile‑friendly touch controls, subtle sound effects."
+          )
+          url = h.build_site(brief)
+          h.notify(f"🚀 Your 3D sports website is live: {url}")
+          return url
+tests:
+- str(main).startswith('http')
+request: Build a 3d website for me on Sports
+summary: A vibrant 3‑D sports website is built and published. You’ll receive the live URL via Telegram.
