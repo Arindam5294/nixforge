@@ -1,0 +1,27 @@
+# ⚒ NIXFORGE workflow — forged by Swanix 🐸
+id: apparel_3d_site
+title: 3D apparel business website
+tz: Asia/Kolkata
+status: active
+steps:
+- id: main
+  use: code
+  with:
+    source: |
+      def run(h):
+          brief = (
+              "Create an attractive 3D website for an apparel business. "
+              "Brand: modern streetwear, targeting young adults (18-30). "
+              "Sections: Home with hero 3D showcase, Catalog with rotating 3D models of clothing on mannequins, About, Contact, and a Blog. "
+              "3D subject: interactive rotating models of shirts, jackets, and accessories, with smooth animations and hover details. "
+              "Mood: sleek, vibrant, premium. "
+              "Colors: black, white, gold accents, with subtle gradient backgrounds. "
+              "Include responsive design, fast loading, and easy navigation."
+          )
+          url = h.build_site(brief)
+          h.notify(f"🛍️ Your 3D apparel website is live: {url}")
+          return url
+tests:
+- str(main).startswith('http')
+request: Build a 3d website for apparel business ( should look attractive)
+summary: A sleek 3D apparel website is built and the live URL is sent via Telegram.

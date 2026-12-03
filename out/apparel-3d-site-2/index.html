@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<meta charset="UTF-8">
+<title>VibeThread – Modern Streetwear</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --clr-bg:#000;
+  --clr-fg:#fff;
+  --clr-accent:#d4af37;
+  --font-display:'Montserrat',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --gap:1.5rem;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:linear-gradient(135deg,#111 0%,#222 100%);
+  color:var(--clr-fg);
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none;}
+img,canvas{display:block;max-width:100%;}
+nav{
+  position:fixed;top:0;left:0;right:0;
+  background:rgba(0,0,0,0.8);
+  padding:var(--gap);
+  display:flex;justify-content:center;gap:var(--gap);
+  z-index:10;
+}
+nav a{
+  font-family:var(--font-display);
+  color:var(--clr-accent);
+  transition:transform .2s;
+}
+nav a:hover{transform:scale(1.1);}
+section{
+  padding:calc(var(--gap)*2) var(--gap);
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .6s ease-out,transform .6s ease-out;
+}
+section.visible{opacity:1;transform:none;}
+h1,h2{
+  font-family:var(--font-display);
+  margin-bottom:var(--gap);
+}
+h1{font-size:2.5rem;}
+h2{font-size:2rem;}
+.btn{
+  display:inline-block;
+  padding:.8rem 1.5rem;
+  background:var(--clr-accent);
+  color:#000;
+  border-radius:4px;
+  font-weight:500;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:scale(1.05);box-shadow:0 0 10px var(--clr-accent);}
+.grid{display:grid;gap:var(--gap);}
+@media(min-width:600px){
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+}
+canvas{width:100%;height:100%;}
+.stage-wrapper{
+  width:100%;
+  height:70vh;
+  position:relative;
+}
+.swatch{
+  width:24px;height:24px;border-radius:50%;margin-right:8px;
+  border:2px solid #fff;cursor:pointer;
+}
+.swatch.selected{outline:2px solid var(--clr-accent);}
+footer{
+  text-align:center;padding:var(--gap);
+  background:#111;
+  font-size:.9rem;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#catalog">Catalog</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="#blog">Blog</a>
+</nav>
+
+<section id="home" class="reveal">
+  <h1>VibeThread</h1>
+  <p>Elevate your street style with premium, modern apparel.</p>
+  <a href="#catalog" class="btn">Explore Collection</a>
+  <div class="stage-wrapper">
+    <canvas id="stage-hero"></canvas>
+  </div>
+</section>
+
+<section id="catalog" class="reveal">
+  <h2>Catalog</h2>
+  <div class="grid grid-3">
+    <div>
+      <h3>Classic Tee</h3>
+      <div class="stage-wrapper"><canvas id="stage-shirt"></canvas></div>
+      <div style="margin-top:.5rem;">
+        <span class="swatch" data-color="#ff4e50" style="background:#ff4e50;"></span>
+        <span class="swatch" data-color="#4e73ff" style="background:#4e73ff;"></span>
+        <span class="swatch" data-color="#4effa1" style="background:#4effa1;"></span>
+      </div>
+    </div>
+    <div>
+      <h3>Sunglasses</h3>
+      <div class="stage-wrapper"><canvas id="stage-sunglasses"></canvas></div>
+    </div>
+    <div>
+      <h3>Street Sneaker</h3>
+      <div class="stage-wrapper"><canvas id="stage-sneaker"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="reveal">
+  <h2>Our Story</h2>
+  <p>Founded in 2022, VibeThread blends urban culture with cutting‑edge design. Every piece is crafted from premium fabrics, ensuring comfort and durability while keeping you ahead of the trend.</p>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact Us</h2>
+  <form>
+    <input type="text" placeholder="Name" required style="width:100%;margin-bottom:.5rem;padding:.5rem;">
+    <input type="email" placeholder="Email" required style="width:100%;margin-bottom:.5rem;padding:.5rem;">
+    <textarea placeholder="Message" required style="width:100%;margin-bottom:.5rem;padding:.5rem;"></textarea>
+    <button type="submit" class="btn">Send Message</button>
+  </form>
+</section>
+
+<section id="blog" class="reveal">
+  <h2>Latest News</h2>
+  <div class="grid grid-2">
+    <article style="background:#111;padding:var(--gap);border-radius:4px;">
+      <h3>Drop: Neon Summer Collection</h3>
+      <p>Discover bold colors and fresh silhouettes perfect for the summer heat.</p>
+    </article>
+    <article style="background:#111;padding:var(--gap);border-radius:4px;">
+      <h3>Behind the Scenes: Design Process</h3>
+      <p>Take a peek into how our designers turn ideas into wearable art.</p>
+    </article>
+  </div>
+</section>
+
+<footer>
+  © 2024 VibeThread. All rights reserved.
+</footer>
+
+<script type="module">
+// IntersectionObserver for reveal animations
+const observer = new IntersectionObserver((entries)=> {
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+},{threshold:0.1});
+document.querySelectorAll('section').forEach(s=>observer.observe(s));
+</script>
+
+<!-- Hero 3D (T‑Shirt) -->
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const canvas = document.getElementById('stage-hero');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(40,1,0.1,100);
+camera.position.set(0,1.2,5);
+const controls = new OrbitControls(camera,canvas);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.target.set(0,0.8,0);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x222233,1.2));
+const key = new THREE.DirectionalLight(0xffffff,2.5);
+key.position.set(3,5,4);
+key.castShadow = true;
+scene.add(key);
+
+// floor
+const floorGeo = new THREE.PlaneGeometry(10,10);
+const floorMat = new THREE.MeshStandardMaterial({color:0x111, roughness:0.8});
+const floor = new THREE.Mesh(floorGeo,floorMat);
+floor.rotation.x = -Math.PI/2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// Load shirt model
+new GLTFLoader().load('https://cdn.jsdelivr.net/gh/Starklord17/threejs-t-shirt@main/public/shirt_baked.glb',g=>{
+  const m = g.scene;
+  const box = new THREE.Box3().setFromObject(m);
+  const size = box.getSize(new THREE.Vector3()).length();
+  const center = box.getCenter(new THREE.Vector3());
+  m.position.sub(center);
+  m.scale.setScalar(2.2/size);
+  m.position.y += 0.9;
+  m.traverse(o=>{ if(o.isMesh){ o.castShadow=true; } });
+  scene.add(m);
+  // expose for color swatches
+  window.shirtModel = m;
+});
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect = w/h;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize',resize);
+resize();
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+</script>
+
+<!-- Shirt Catalog 3D -->
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const canvas = document.getElementById('stage-shirt');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(45,1,0.1,100);
+camera.position.set(0,1.2,4);
+const controls = new OrbitControls(camera,canvas);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.target.set(0,0.8,0);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x222233,1));
+const key = new THREE.DirectionalLight(0xffffff,2);
+key.position.set(2,4,3);
+key.castShadow = true;
+scene.add(key);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({color:0x111,roughness:0.9}));
+floor.rotation.x = -Math.PI/2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+let shirt;
+new GLTFLoader().load('https://cdn.jsdelivr.net/gh/Starklord17/threejs-t-shirt@main/public/shirt_baked.glb',g=>{
+  const m = g.scene;
+  const box = new THREE.Box3().setFromObject(m);
+  const size = box.getSize(new THREE.Vector3()).length();
+  const center = box.getCenter(new THREE.Vector3());
+  m.position.sub(center);
+  m.scale.setScalar(2.2/size);
+  m.position.y += 0.9;
+  m.traverse(o=>{ if(o.isMesh){ o.castShadow=true; } });
+  scene.add(m);
+  shirt = m;
+});
+function recolor(hex){
+  if(!shirt) return;
+  shirt.traverse(o=>{ if(o.isMesh && o.material && o.material.color){ o.material.color.set(hex); } });
+}
+document.querySelectorAll('#catalog .swatch').forEach(s=>{
+  s.addEventListener('click',()=> {
+    document.querySelectorAll('#catalog .swatch').forEach(a=>a.classList.remove('selected'));
+    s.classList.add('selected');
+    recolor(s.dataset.color);
+  });
+});
+function resize(){ const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();}
+addEventListener('resize',resize); resize();
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+</script>
+
+<!-- Sunglasses 3D -->
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const canvas = document.getElementById('stage-sunglasses');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(45,1,0.1,100);
+camera.position.set(0,1.2,4);
+const controls = new OrbitControls(camera,canvas);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.target.set(0,0.8,0);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x222233,1));
+const key = new THREE.DirectionalLight(0xffffff,2);
+key.position.set(2,4,3);
+key.castShadow = true;
+scene.add(key);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({color:0x111,roughness:0.9}));
+floor.rotation.x = -Math.PI/2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+new GLTFLoader().load('https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models/SunglassesKhronos/glTF-Binary/SunglassesKhronos.glb',g=>{
+  const m = g.scene;
+  const box = new THREE.Box3().setFromObject(m);
+  const size = box.getSize(new THREE.Vector3()).length();
+  const center = box.getCenter(new THREE.Vector3());
+  m.position.sub(center);
+  m.scale.setScalar(2.2/size);
+  m.position.y += 0.9;
+  m.traverse(o=>{ if(o.isMesh){ o.castShadow=true; } });
+  scene.add(m);
+});
+function resize(){ const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();}
+addEventListener('resize',resize); resize();
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+</script>
+
+<!-- Sneaker 3D -->
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const canvas = document.getElementById('stage-sneaker');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(45,1,0.1,100);
+camera.position.set(0,1.2,4);
+const controls = new OrbitControls(camera,canvas);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.target.set(0,0.8,0);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x222233,1));
+const key = new THREE.DirectionalLight(0xffffff,2);
+key.position.set(2,4,3);
+key.castShadow = true;
+scene.add(key);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({color:0x111,roughness:0.9}));
+floor.rotation.x = -Math.PI/2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+new GLTFLoader().load('https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models/MaterialsVariantsShoe/glTF-Binary/MaterialsVariantsShoe.glb',g=>{
+  const m = g.scene;
+  const box = new THREE.Box3().setFromObject(m);
+  const size = box.getSize(new THREE.Vector3()).length();
+  const center = box.getCenter(new THREE.Vector3());
+  m.position.sub(center);
+  m.scale.setScalar(2.2/size);
+  m.position.y += 0.9;
+  m.traverse(o=>{ if(o.isMesh){ o.castShadow=true; } });
+  scene.add(m);
+});
+function resize(){ const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();}
+addEventListener('resize',resize); resize();
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+</script>
+
+<script>/* nixforge safety net: content never stays hidden, 3D failure degrades gracefully */
+(function(){function showAll(){document.querySelectorAll('section,[data-reveal],.reveal,.fade,.hidden-init').forEach(function(e){e.classList.add('show','visible','in','active','revealed');e.style.opacity='1';e.style.transform='none';});}
+window.addEventListener('error',function(e){console.error('nixforge-caught',e.message);showAll();document.documentElement.classList.add('no3d');});
+window.addEventListener('unhandledrejection',function(){showAll();});
+setTimeout(showAll,2500);
+try{var c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))document.documentElement.classList.add('no3d');}catch(_){document.documentElement.classList.add('no3d');}})();</script>
+<style>html.no3d canvas{background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.25),transparent 60%),linear-gradient(135deg,#2b2b40,#6a5acd 50%,#ff7a59);border-radius:16px}</style>
+</body>
+</html>
