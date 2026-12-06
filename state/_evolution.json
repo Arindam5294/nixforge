@@ -1,5 +1,5 @@
 {
-  "next": 10,
+  "next": 11,
   "items": {
     "E1": {
       "worth_it": true,
@@ -115,6 +115,18 @@
       "source": "weekly self-review",
       "at": "2026-11-29T12:27:27+00:00",
       "version": "0.8"
+    },
+    "E10": {
+      "worth_it": true,
+      "title": "Selector fallback block",
+      "why": "Prevents selector‑not‑found errors in heal steps and scrapers",
+      "what": "Adds a block that tries multiple CSS selectors in order and returns the first match (or list) instead of failing",
+      "risk": "Minimal – pure Python logic, no external calls",
+      "block_name": "select_fallback",
+      "block_doc": "select_fallback(html, selectors:list, all=False, attr=None) -> text or list; tries each selector until a match is found",
+      "status": "pitched",
+      "source": "weekly self-review",
+      "at": "2026-12-06T12:30:33+00:00"
     }
   }
 }
