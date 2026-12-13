@@ -1,5 +1,5 @@
 {
-  "next": 11,
+  "next": 12,
   "items": {
     "E1": {
       "worth_it": true,
@@ -127,6 +127,18 @@
       "status": "pitched",
       "source": "weekly self-review",
       "at": "2026-12-06T12:30:33+00:00"
+    },
+    "E11": {
+      "worth_it": true,
+      "title": "Auto‑retry block for flaky actions",
+      "why": "Handles selector or fetch failures without manual patches",
+      "what": "Adds repeat_until_success(action, max_attempts=3, interval_seconds=60) that retries a side‑effect or fetch step until it succeeds or limit reached",
+      "risk": "Potential extra runtime if underlying issue persists",
+      "block_name": "repeat_until_success",
+      "block_doc": "repeat_until_success(action, max_attempts=3, interval_seconds=60) -> result of action; retries action up to max_attempts with delay",
+      "status": "pitched",
+      "source": "weekly self-review",
+      "at": "2026-12-13T18:20:38+00:00"
     }
   }
 }
