@@ -67,7 +67,7 @@
 - why: Ensures workflows keep working when a target page moves or returns errors
 - approved by Swanix 🐸
 
-## v0.9 · 2026-12-14 · E8
-- 🧬 evolved: Robust selector fallback (new block `select_fallback`)
-- why: Prevents failures when page structures change
+## v0.9 · 2026-12-14 · E11
+- 🧬 evolved: Auto‑retry block for flaky actions (new block `repeat_until_success`)
+- why: Handles selector or fetch failures without manual patches
 - approved by Swanix 🐸
