@@ -66,3 +66,8 @@
 - 🧬 evolved: Fallback fetch block (new block `fetch_fallback`)
 - why: Ensures workflows keep working when a target page moves or returns errors
 - approved by Swanix 🐸
+
+## v0.9 · 2026-12-14 · E8
+- 🧬 evolved: Robust selector fallback (new block `select_fallback`)
+- why: Prevents failures when page structures change
+- approved by Swanix 🐸
