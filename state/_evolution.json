@@ -136,7 +136,7 @@
       "risk": "Potential extra runtime if underlying issue persists",
       "block_name": "repeat_until_success",
       "block_doc": "repeat_until_success(action, max_attempts=3, interval_seconds=60) -> result of action; retries action up to max_attempts with delay",
-      "status": "pitched",
+      "status": "approved",
       "source": "weekly self-review",
       "at": "2026-12-13T18:20:38+00:00"
     }
