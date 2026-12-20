@@ -150,7 +150,7 @@
       "risk": "Minimal – only adds a validation step",
       "block_name": "test_assert",
       "block_doc": "test_assert(condition: bool, message: str) -> None: raises error if condition is False",
-      "status": "pitched",
+      "status": "approved",
       "source": "weekly self-review",
       "at": "2026-12-20T09:41:25+00:00"
     }
