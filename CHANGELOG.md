@@ -72,7 +72,7 @@
 - why: Handles selector or fetch failures without manual patches
 - approved by Swanix 🐸
 
-## v0.10 · 2026-12-20 · E9
-- 🧬 evolved: Fallback fetch block (new block `fetch_fallback`)
-- why: Ensures workflows keep working when a target page moves or returns errors
+## v0.10 · 2026-12-20 · E12
+- 🧬 evolved: test_assert block (new block `test_assert`)
+- why: Provides inline assertions to catch selector or data errors early, reducing silent failures
 - approved by Swanix 🐸
