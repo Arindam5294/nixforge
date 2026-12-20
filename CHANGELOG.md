@@ -71,3 +71,8 @@
 - 🧬 evolved: Auto‑retry block for flaky actions (new block `repeat_until_success`)
 - why: Handles selector or fetch failures without manual patches
 - approved by Swanix 🐸
+
+## v0.10 · 2026-12-20 · E9
+- 🧬 evolved: Fallback fetch block (new block `fetch_fallback`)
+- why: Ensures workflows keep working when a target page moves or returns errors
+- approved by Swanix 🐸
