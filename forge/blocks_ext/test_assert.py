@@ -7,6 +7,8 @@ def test_assert(ctx, condition: bool, message: str = "Assertion failed") -> None
         raise AssertionError(message)
     return None
 
+test_assert.__test__ = False
+
 def selftest():
     class DummyCtx:
         pass
