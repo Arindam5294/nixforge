@@ -163,7 +163,7 @@
       "risk": "Minimal – pure string processing",
       "block_name": "regex_extract",
       "block_doc": "regex_extract(text, pattern, group=0, all=False) -> str or list: returns the matched group or list of groups from the given regex",
-      "status": "pitched",
+      "status": "approved",
       "source": "weekly self-review",
       "at": "2026-12-27T10:39:55+00:00"
     }
