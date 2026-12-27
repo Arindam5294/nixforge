@@ -125,9 +125,10 @@
       "risk": "Minimal – pure Python logic, no external calls",
       "block_name": "select_fallback",
       "block_doc": "select_fallback(html, selectors:list, all=False, attr=None) -> text or list; tries each selector until a match is found",
-      "status": "approved",
+      "status": "shipped",
       "source": "weekly self-review",
-      "at": "2026-12-06T12:30:33+00:00"
+      "at": "2026-12-06T12:30:33+00:00",
+      "version": "0.11"
     },
     "E11": {
       "worth_it": true,
