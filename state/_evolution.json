@@ -1,5 +1,5 @@
 {
-  "next": 13,
+  "next": 14,
   "items": {
     "E1": {
       "worth_it": true,
@@ -154,6 +154,18 @@
       "source": "weekly self-review",
       "at": "2026-12-20T09:41:25+00:00",
       "version": "0.10"
+    },
+    "E13": {
+      "worth_it": true,
+      "title": "Regex Extraction Block",
+      "why": "Provides a fallback when CSS selectors miss data, extracting values via regex patterns",
+      "what": "Adds regex_extract(text, pattern, group=0, all=False) to pull strings or numbers directly from fetched content",
+      "risk": "Minimal – pure string processing",
+      "block_name": "regex_extract",
+      "block_doc": "regex_extract(text, pattern, group=0, all=False) -> str or list: returns the matched group or list of groups from the given regex",
+      "status": "pitched",
+      "source": "weekly self-review",
+      "at": "2026-12-27T10:39:55+00:00"
     }
   }
 }
