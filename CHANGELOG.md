@@ -77,7 +77,7 @@
 - why: Provides inline assertions to catch selector or data errors early, reducing silent failures
 - approved by Swanix 🐸
 
-## v0.11 · 2026-12-27 · E10
-- 🧬 evolved: Selector fallback block (new block `select_fallback`)
-- why: Prevents selector‑not‑found errors in heal steps and scrapers
+## v0.11 · 2026-12-27 · E13
+- 🧬 evolved: Regex Extraction Block (new block `regex_extract`)
+- why: Provides a fallback when CSS selectors miss data, extracting values via regex patterns
 - approved by Swanix 🐸
